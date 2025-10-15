@@ -1,0 +1,403 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>نادي البصمة ENSB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --white:#ffffff;
+      --beige:#F5F0E6;
+      --light-brown:#C69C6D;
+      --accent:#8C5E3C;
+      --text:#2b2b2b;
+      --muted:#6b5b4a;
+      --shadow: 0 8px 24px rgba(0,0,0,0.08);
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:'Tajawal',sans-serif; background:linear-gradient(180deg,var(--beige),#fff); color:var(--text); -webkit-font-smoothing:antialiased}
+    header{position:sticky; top:0; z-index:50; background:var(--white); border-bottom:1px solid rgba(0,0,0,0.06); backdrop-filter: blur(6px);}
+.navwrap{max-width:1100px; margin:0 auto; padding:12px 18px; display:flex; align-items:center; justify-content:space-between}
+.brand{display:flex; align-items:center; gap:12px}
+.logo{width:56px; height:56px; border-radius:10px;} 
+.brand h1{margin:0; font-size:18px}
+nav{display:flex; gap:8px; align-items:center}
+nav a{padding:8px 12px; text-decoration:none; color:var(--muted); border-radius:8px}
+nav a.active{background:rgba(140,94,60,0.09); color:var(--accent); font-weight:600}
+.cta{display:flex; gap:8px}
+.btn{padding:8px 12px; border-radius:10px; text-decoration:none; border:none; cursor:pointer}
+.btn-primary{background:var(--accent); color:var(--white)}
+.container{max-width:1100px; margin:28px auto; padding:0 18px}
+
+.hero{display:block; background:var(--white); padding:22px; border-radius:14px; box-shadow:var(--shadow)} 
+.hero .text{flex:1}
+.hero h2{margin:0 0 8px 0}
+.hero p{margin:0; color:var(--muted)}
+.logoBig{width:120px; height:120px; object-fit:contain; border-radius:12px; background:var(--beige); padding:10px}
+
+section.card{background:var(--white); padding:18px; border-radius:12px; box-shadow:var(--shadow); margin-top:18px}
+
+/* members grid */
+.members-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px}
+.member{background:linear-gradient(180deg,#fff,var(--beige)); padding:12px; border-radius:12px; text-align:center}
+
+/* النمط الجديد لتوسيط الصور وضبط شكلها */
+.member img {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 8px;
+    margin-left: auto; 
+    margin-right: auto;
+    display: block; 
+}
+
+/* --- Members Fallback Styles (Ghibli Moods) --- */
+.member .member-fallback-ghibli {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 18px; 
+    font-weight: 600;
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.6); 
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    overflow: hidden; 
+    margin-left: auto; 
+    margin-right: auto;
+}
+
+/* 🎨 الألوان المعتمدة */
+.member-fallback-ghibli.mood-1 { background: linear-gradient(135deg, #A8DADC, #457B9D); color: #fff; }
+.member-fallback-ghibli.mood-2 { background: linear-gradient(135deg, #B5EAD7, #76B947); color: #434343; }
+.member-fallback-ghibli.mood-3 { background: linear-gradient(135deg, #F0F3BD, #F77F00); color: #434343; }
+.member-fallback-ghibli.mood-4 { background: linear-gradient(135deg, #D4AF37, #C69C6D); color: #fff; }
+/* ------------------------------------------- */
+
+/* form */
+form label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px}
+input,textarea,select{width:100%; padding:10px; border-radius:8px; border:1px solid rgba(0,0,0,0.07); margin-bottom:10px}
+textarea{min-height:120px}
+
+footer{margin:30px 0; text-align:center; color:var(--muted)}
+
+/* responsive */
+@media (max-width:880px){ .hero{flex-direction:column; align-items:flex-start} }
+
+/* small helpers */
+.muted{color:var(--muted)}
+.center{text-align:center}
+
+/* New style for Contact links */
+.contact-links{display:flex; flex-direction:column; gap:12px; margin-top:18px}
+.contact-link{display:flex; align-items:center; gap:12px; padding:12px; border-radius:10px; background:var(--glass); border:1px solid rgba(0,0,0,0.05); text-decoration:none; color:var(--text); transition:background 0.2s}
+.contact-link:hover{background:var(--beige)}
+.contact-icon{width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:8px; background:var(--accent); color:var(--white); font-weight:800; font-size:18px}
+
+/* Micro-interactions for buttons and links */
+.btn, .contact-link{ transition: all 0.2s ease-out; }
+.btn:hover:not(:disabled), .contact-link:hover{ transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.btn:active{ transform: translateY(0); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+/* الكود المُحدَّث للـ Fallback Styles للوغو */
+.logo, .logoFallback{ 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--light-brown), var(--accent));
+    color: var(--white);
+    font-weight: 800;
+}
+.logoFallback{
+    width: 160px;
+    height: 160px;
+    border-radius: 12px;
+    font-size: 24px; 
+    padding: 10px;
+    border: 3px solid var(--beige); 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.logoFallback .abbr{
+    border: 2px solid var(--white); 
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: rgba(255,255,255,0.2);
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navwrap">
+      <div class="brand">
+        <img src="logo_ensb_basma.png" alt="لوغو النادي" class="logo" id="logoImg" onerror="handleImageError(this, false, 'ENSB')" />
+        <div>
+          <h1>نادي البصمة <span style="font-weight:800">ENSB</span></h1>
+          <div style="font-size:13px;color:var(--muted)">@basma.ensb</div>
+        </div>
+      </div><nav id="navbar">
+    <a href="#home" data-view="home" class="active">الرئيسية</a>
+    <a href="#goals" data-view="goals">الأهداف</a>
+    <a href="#members" data-view="members">الأعضاء</a>
+    <a href="#contact" data-view="contact">تواصل معنا</a>
+    <a href="#join" data-view="join">انضم إلينا</a>
+  </nav>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="#join" data-view="join">انضمّ إلينا</a>
+  </div>
+</div>
+
+  </header>  
+  
+  <main class="container" id="app">
+    </main>  
+    
+  <footer>
+    <div class="container">
+      <div class="card center">© نادي البصمة ENSB — المدرسة العليا للأساتذة بوزريعة — جميع الحقوق محفوظة</div>
+    </div>
+  </footer>  
+
+  <script>
+    // CONFIG - جميع أسماء الملفات وروابط التواصل هنا
+    const IG_HANDLE = 'basma.ensb';
+    const IG_URL = `https://instagram.com/${IG_HANDLE}`;
+    const LOGO_SRC = 'logo_ensb_basma.png'; 
+    const JOIN_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScwmPYoTG6Cq-190wwugmTn4iY-OPfip9l6zB_x5tQHVyS27g/viewform'; 
+    const CONTACT_EMAIL = 'basma.ensbclub@gmail.com'; 
+
+    // بيانات الأعضاء 
+    const members = [
+      {name:'الشيكر معاذ', role:'رئيس النادي', img:'moath_chaker.jpg'},
+      {name:'علي حاكمي', role:'نائب رئيس النادي', img:'ali_hakimi.jpg'},
+      {name:'بساسي سفيان', role:'الأمين العام', img:'soufiane_bassasi.jpg'},
+      {name:'خنوسي عبد الرؤوف', role:'الكاتب العام', img:'abderaouf_khanousi.jpg'},
+      {name:'تناي صابر أنيس', role:'أمين المال', img:'anis_tanay.jpg'},
+      {name:'بوكرامة محمد', role:'مسؤول الاعلام', img:'mohamed_boukarma.jpg'},
+      {name:'رانيا كامش', role:'مسؤولة التنظيم و التخطيط', img:'rania_kamesh.jpg'},
+      {name:'لعلوي منى سيرين', role:'مسؤولة العلاقات', img:'mona_alaoui.jpg'},
+      {name:'محمد حداد ', role:'مسؤول الموارد و الوسائل', img:'mohamed_haddad.jpg'},
+      {name:'إكرام حدوش', role:'مسؤولة النشاطات ', img:'ikram_heddouch.jpg'}
+    ];
+
+    // دالة التعامل مع عدم توفر الصورة للوغو
+    function handleImageError(imgEl, isBig = false, abbr = 'ENSB'){ 
+        const parent = imgEl.parentElement;
+        imgEl.removeAttribute('src'); 
+
+        const fallback = document.createElement('div');
+        fallback.classList.add(isBig ? 'logoFallback' : 'logo');
+        fallback.innerHTML = `<span class="abbr">${abbr}</span>`;
+
+        imgEl.style.display = 'none';
+        parent.insertBefore(fallback, imgEl);
+    }
+    
+    // دالة لتوليد كود الـ Fallback
+    function createMemberFallback(name, moodClass) {
+        const firstName = name.split(' ')[0] || '?';
+        return `<div class="member-fallback-ghibli ${moodClass}">${firstName}</div>`;
+    }
+
+    // دالة مساعدة لتوليد كود صورة العضو 
+    function getMemberImageHTML(member, moodClass) {
+        if (member.img) {
+            // نستخدم دالة خارجية لمعالجة فشل التحميل 
+            // استخدام data- attributes لنقل الاسم والـ Mood إلى الـ Event Listener
+            return `<img src="${member.img}" alt="صورة ${member.name}" loading="lazy" id="member-${member.name}" data-name="${member.name}" data-mood="${moodClass}"/>`;
+        }
+        // إذا لم يكن هناك مسار صورة أصلاً، نعرض الـ Fallback مباشرة
+        return createMemberFallback(member.name, moodClass);
+    }
+
+    // simple SPA router by hash
+    const app = document.getElementById('app');
+    const navbar = document.getElementById('navbar');
+
+    function setActive(view){
+      [...navbar.querySelectorAll('a')].forEach(a=>a.classList.toggle('active', a.dataset.view===view));
+    }
+
+    function renderHome(){
+      setActive('home');
+      document.title = 'الرئيسية — نادي البصمة ENSB';
+      app.innerHTML = `
+        <section class="hero">
+          <div class="text">
+            <h2>أهلاً بك في نادي البصمة ENSB</h2>
+            <p class="muted">النادي الثقافي بصمة فضاء طلابي يُعنى بتنشيط الحياة الجامعية ونشر الوعي الثقافي والفكري بين الطلبة.</p>
+            <p style="margin-top:12px">تصفّح الموقع: الأهداف — الأعضاء — انضم إلينا. كل شيء هنا يبدأ ونجمها تعاونكم.</p>
+            <div style="margin-top:16px;">
+                <div style="font-size:16px; font-weight:600;">تابعونا على: <strong>@${IG_HANDLE}</strong></div>
+            </div>
+          </div>
+          </section>
+
+        <section class="card">
+          <h3>رسالتنا</h3>
+          <p class="muted">نعمل على تنظيم أنشطة وفعاليات تهدف إلى إبراز الإبداع وصقل المواهب وترسيخ قيم الحوار والمعرفة داخل الوسط الجامعي.</p>
+        </section>
+      `;
+    }
+
+    function renderGoals(){
+      setActive('goals');
+      document.title = 'أهداف النادي — نادي البصمة ENSB';
+      app.innerHTML = `
+        <section class="card">
+          <h3>أهداف نادي البصمة</h3>
+          <ol>
+            <li>تنشيط الحياة الثقافية والفكرية داخل المدرسة العليا للأساتذة بوزريعة.</li>
+            <li>نشر الوعي الثقافي والمعرفي بين الطلبة.</li>
+            <li>احتضان المواهب الطلابية وتشجيع الإبداع.</li>
+            <li>تعزيز روح الحوار والتفكير النقدي البنّاء.</li>
+            <li>تنظيم أنشطة وفعاليات ثقافية متنوعة.</li>
+            <li>الإسهام في ترسيخ قيم الانتماء والمسؤولية والعمل الجماعي.</li>
+            <li>المساهمة في تكوين شخصية الطالب المثقف الواعي بدوره في المجتمع.</li>
+          </ol>
+        </section>
+      `;
+    }
+
+    // دالة عرض الأعضاء 
+    function renderMembers(){
+      setActive('members');
+      document.title = 'أعضاء النادي — نادي البصمة ENSB';
+      
+      const getRandomMood = () => Math.floor(Math.random() * 4) + 1;
+
+      const list = members.map(m=>{
+        const moodClass = `mood-${getRandomMood()}`; 
+        
+        // استخدام الدالة الجديدة لتوليد كود الصورة 
+        const imageContent = getMemberImageHTML(m, moodClass); 
+            
+        return `
+          <div class="member">
+            ${imageContent} 
+            <h4>${m.name}</h4>
+            <p>${m.role}</p>
+          </div>
+        `;
+      }).join('');
+
+      app.innerHTML = `
+        <section class="card">
+          <h3>فريق العمل</h3>
+          <p class="muted">هنا بعض وجوه الفريق.</p> 
+          <div class="members-grid" style="margin-top:12px">${list}</div>
+        </section>
+      `;
+      
+      // نضيف مستمع حدث (Event Listener) للتعامل مع الصور بعد تحميلها إلى الـ DOM
+      document.querySelectorAll('.members-grid img').forEach(img => {
+          img.onerror = function() {
+              const name = this.dataset.name;
+              const mood = this.dataset.mood;
+              // استبدال وسم الصورة بالكامل بـ Fallback HTML النظيف
+              this.outerHTML = createMemberFallback(name, mood);
+          };
+      });
+    }
+
+    function renderContact(){
+        setActive('contact');
+        document.title = 'تواصل معنا — نادي البصمة ENSB';
+        app.innerHTML = `
+            <section class="card">
+                <h3>تواصل مع نادي البصمة</h3>
+                <p class="muted">نحن هنا للإجابة عن أسئلتكم، استفساراتكم واقتراحاتكم.</p>
+                <div class="contact-links">
+                    <a href="${IG_URL}" target="_blank" class="contact-link">
+                        <div class="contact-icon">📱</div>
+                        <div>
+                            <strong>الإنستغرام (${IG_HANDLE})</strong>
+                            <div class="muted" style="font-size:13px">للتفاعل اليومي ورؤية آخر التغطيات والمنشورات.</div>
+                        </div>
+                    </a>
+                    <a href="mailto:${CONTACT_EMAIL}" class="contact-link">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <strong>البريد الإلكتروني</strong>
+                            <div class="muted" style="font-size:13px">${CONTACT_EMAIL}</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        `;
+    }
+
+    function renderJoin(){
+      setActive('join');
+      document.title = 'انضم إلينا — نادي البصمة ENSB';
+      app.innerHTML = `
+        <section class="card center">
+          <h3 style="margin-bottom:8px">انضمّ إلينا!</h3>
+          <p class="muted" style="max-width:450px; margin:0 auto 20px;">
+            املأ الاستمارة الرسمية أدناه لتسجيل رغبتك في الانضمام إلى فريق عمل بصمة. انقر على الزر لتوجيهك إلى صفحة التسجيل الخارجية.
+          </p>
+
+          <a class="btn btn-primary" href="${JOIN_FORM_URL}" target="_blank" style="display:inline-block; font-size:18px; padding:12px 24px;">
+            سجّل طلبك الآن
+          </a>
+
+          <div style="margin-top:16px;">
+            <div class="muted" style="font-size:14px;">
+                سيتم توجيهك إلى صفحة خارجية (Google Forms).
+            </div>
+          </div>
+        </section>
+      `;
+    }
+    
+    // خريطة لتوجيه الـ Router
+    const viewsMap = {
+      'home': renderHome,
+      'goals': renderGoals,
+      'members': renderMembers,
+      'contact': renderContact,
+      'join': renderJoin
+    };
+
+    function router(){
+      const hash = location.hash.replace('#','') || 'home';
+      const renderFunction = viewsMap[hash];
+      
+      if(renderFunction) {
+        renderFunction();
+      } else {
+        renderHome();
+      }
+    }
+    
+    window.addEventListener('hashchange', router);
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const img = document.getElementById('logoImg'); 
+      if(img) img.src = LOGO_SRC; 
+
+      [...document.querySelectorAll('a[href^="#"]')].forEach(a=>a.addEventListener('click', (e)=>{ 
+          if(a.getAttribute('href').length > 1) {
+              e.preventDefault(); 
+              location.hash = a.getAttribute('href').substring(1); 
+          }
+      }));
+      
+      router();
+    });
+
+  </script>
+</body>
+</html>   });
+
+  </script>
+</body>
+</html>
